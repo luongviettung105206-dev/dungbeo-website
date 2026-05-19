@@ -1,0 +1,144 @@
+// SEARCH BOX
+const searchInput = document.querySelector(".search-box input");
+
+if(searchInput){
+    searchInput.addEventListener("focus", function () {
+        document.querySelector(".search-box").style.borderColor = "#e50914";
+    });
+
+    searchInput.addEventListener("blur", function () {
+        document.querySelector(".search-box").style.borderColor = "#444";
+    });
+}
+
+
+// CATEGORY BUTTON
+const buttons = document.querySelectorAll(".categories button");
+
+buttons.forEach(btn => {
+    btn.addEventListener("click", function () {
+
+        buttons.forEach(item => {
+            item.style.background = "#111";
+            item.style.color = "#fff";
+        });
+
+        this.style.background = "#fff";
+        this.style.color = "#000";
+    });
+});
+
+
+// MOVIE HOVER
+const movies = document.querySelectorAll(".movie");
+
+movies.forEach(movie => {
+
+    movie.addEventListener("mouseenter", function () {
+        this.style.transform = "scale(1.08)";
+        this.style.boxShadow = "0 0 15px #e50914";
+    });
+
+    movie.addEventListener("mouseleave", function () {
+        this.style.transform = "scale(1)";
+        this.style.boxShadow = "none";
+    });
+
+});
+
+
+// MOVIE TITLE CLICK
+const titles = document.querySelectorAll(".movies h3");
+
+titles.forEach(title => {
+    title.style.cursor = "pointer";
+
+    title.addEventListener("click", function () {
+        alert("Bạn đã chọn phim: " + this.innerText);
+    });
+});
+
+
+// TYPING EFFECT
+if(searchInput){
+    const text = "Khám phá hàng ngàn bộ phim hấp dẫn...";
+    let i = 0;
+
+    function typing() {
+        if (i < text.length) {
+            searchInput.placeholder += text.charAt(i);
+            i++;
+            setTimeout(typing, 60);
+        }
+    }
+
+    searchInput.placeholder = "";
+    typing();
+}
+
+
+// PAGE NUMBER
+const pages = document.querySelectorAll("a");
+
+pages.forEach(page => {
+    page.addEventListener("click", function () {
+        pages.forEach(p => p.style.color = "#777");
+        this.style.color = "#fff";
+    });
+});
+
+// ChangeBanner
+const movieData = [
+    {
+        title: "John Wick: Chapter 4",
+        desc: "John Wick: Chapter 4 kể về hành trình cuối cùng đầy khốc liệt của John Wick khi anh đối đầu với tổ chức sát thủ ngầm High Table để giành lại tự do.",
+        img: "img/Ảnh phim đề cử/JohnWick4.jpg"
+    },
+    {
+        title: "Spider-Man: No Way Home",
+        desc: "Danh tính của Người Nhện bị tiết lộ, khiến cuộc sống của Peter Parker đảo lộn hoàn toàn. Anh tìm đến Doctor Strange để nhờ giúp đỡ.",
+        img: "img/Ảnh phim đề cử/phim-hanh-dong-my-4.jpg"
+    },
+    {
+        title: "Godzilla VS Kong",
+        desc: "Cuộc đối đầu huyền thoại giữa hai quái vật vĩ đại nhất lịch sử điện ảnh khi thế giới đứng trước nguy cơ diệt vong.",
+        img: "img/Ảnh phim đề cử/phim-hanh-dong-my-1.jpg"
+    }
+];
+
+let currentIndex = 0;
+
+function updateUI(index) {
+    const movie = movieData[index];
+
+    if (!movie) return;
+    document.querySelector(".film-text h1").innerText = movie.title;
+    document.querySelector(".film-text h4").innerText = movie.desc;
+    document.querySelector(".film-img img").src = movie.img;
+    const watchBtn = document.querySelector(".btn-red");
+    if (watchBtn) {
+        watchBtn.href = movie.link || "TrangThongTin.html"; 
+    }
+}
+
+// ChangeMovie
+function changeMovie() {
+    const filmText = document.querySelector('.film-text');
+    const filmImg = document.querySelector('.film-img');
+
+    filmText.classList.add('film-fade');
+    filmImg.classList.add('film-fade');
+
+    setTimeout(() => {
+        currentIndex = (currentIndex + 1) % movieData.length;
+        updateUI(currentIndex);
+        filmText.classList.remove('film-fade');
+        filmImg.classList.remove('film-fade');
+    }, 600); 
+}
+
+
+if (window.location.pathname.includes("TrangChu.html") || window.location.pathname === "/") {
+    setInterval(changeMovie, 5000);
+    window.onload = () => updateUI(0);
+}
